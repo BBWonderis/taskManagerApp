@@ -1,0 +1,17 @@
+.app {
+  display: flex;
+}
+
+.displayPage {
+  background-color: gray;
+  width: 100%;
+}
+
+.sidebar {
+  min-width: 180px;
+  width: 15%;
+}
+.sidebar h1 {
+  font-size: 28px;
+  font-weight: bold;
+}

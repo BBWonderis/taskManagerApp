@@ -1,0 +1,68 @@
+🔐 1. Bezpečnosť a autentifikácia
+1. Základné nastavenie Spring Security
+Pridaj Spring Security do projektu (pravdepodobne už máš).
+
+Vytvor vlastnú SecurityConfig triedu.
+
+V nej nakonfiguruješ ktoré endpointy sú verejné (/auth/**, /swagger/**, atď.) a ktoré sú chránené.
+
+Zakážeš CSRF pre REST API.
+
+2. JWT tokeny
+Vygeneruj JWT token pri úspešnom prihlásení.
+
+Vytvor triedu na čítanie a validáciu tokenu (napr. JwtService).
+
+Vytvor filter, ktorý zachytí request, extrahuje token z hlavičky a autentifikuje používateľa.
+
+3. UserDetails a UserDetailsService
+Implementuj UserDetails pre svoju User entitu (alebo vytvor adaptačnú triedu).
+
+Vytvor UserDetailsService, ktorý načíta používateľa z DB podľa username.
+
+4. Kontrolér pre autentifikáciu
+Endpoint /auth/register: uloží používateľa do DB (s hashovaným heslom).
+
+Endpoint /auth/login: overí meno + heslo, a ak sú správne → vráti JWT token.
+
+5. Password encoder
+Použi PasswordEncoder (napr. BCrypt) na hashovanie hesiel pri registrácii a ich kontrolu pri login.
+
+6. Prístup k chráneným endpointom
+Používateľ po prihlásení dostane JWT token.
+
+Ten musí posielať v hlavičke každého requestu (Authorization: Bearer <token>).
+
+Ak je token validný, filter nastaví Authentication v Spring konte.
+
+7. (voliteľné) Role a autorizácia
+Pridaj možnosť rozlíšiť role (ADMIN, USER, atď.).
+
+Nastav, že napr. GET /users môžu len ADMIN, ale GET /tasks aj obyčajný USER.
+
+
+🧪 2. Testovanie
+Pridaj testy:
+
+Jednotkové testy pre UserService
+
+Integračné testy pre UserController (napr. pomocou @WebMvcTest)
+
+📁 3. Ďalšie entity a ich funkcionalita
+Ak máš aj:
+
+Task entitu → vytvor jej DTOs, mapper, service, controller
+
+Folder entitu → rovnako ako vyššie
+
+🧭 4. Základná business logika
+Validácie (napr. unikátne username/email)
+
+Prístupové práva (napr. používateľ môže mazať len svoje tasky)
+
+Zdieľanie taskov medzi usermi (ak máš takú funkcionalitu)
+
+🌍 5. Frontend alebo API dokumentácia
+Pripoj Postman alebo Swagger (springdoc-openapi), aby si mal dokumentované endpointy
+
+Ak robíš frontend v Reacte → začni s login stránkou a fetchovaním dát z API

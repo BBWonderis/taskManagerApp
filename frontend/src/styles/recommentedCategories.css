@@ -1,0 +1,29 @@
+.recommentedCategories {
+  width: 100%;
+}
+
+.recommentedCategories h4 {
+  margin: 0 0 1rem 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #0f2b29;
+}
+
+/* GRID: desktop 4 stĺpce, tablet 2, mobil 1 */
+.recommentedCategories section {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1024px) {
+  .recommentedCategories section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .recommentedCategories section {
+    grid-template-columns: 1fr;
+  }
+}

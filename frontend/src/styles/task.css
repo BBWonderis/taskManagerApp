@@ -1,0 +1,36 @@
+.task {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  padding: 14px 16px;
+  margin-bottom: 12px;
+
+  background: #fff;
+  border: 1px solid #e6eceb;
+  border-radius: 12px;
+
+  transition: box-shadow 0.18s ease, transform 0.18s ease,
+    border-color 0.18s ease;
+  cursor: pointer;
+}
+
+.task:hover,
+.task:focus-within {
+  border-color: #dbe6e4;
+  box-shadow: 0 4px 10px rgba(15, 43, 41, 0.08);
+  transform: translateY(-1px);
+}
+
+.task h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #0f2b29;
+}
+
+.task div {
+  font-size: 0.9rem;
+  color: #444;
+}
